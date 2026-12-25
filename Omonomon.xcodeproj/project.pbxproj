@@ -1,0 +1,110 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		A5FAF05AA0AF1AAE8D2BFC94 /* Omonomon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Omonomon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F30D82B7CD29794BF302896 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist, ); target = C22D1561E5C1E9F501DEE204; };
+		E67027FE391A8EE68A0F722A /* Omonomon */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (3F30D82B7CD29794BF302896, ); path = Omonomon; sourceTree = "<group>"; };
+		8AA3645F2EBBE30FE852C405 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		DF07F068950CB57F40A699EA = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		1D8B82D030C3239E4A08118C = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C22D1561E5C1E9F501DEE204 /* Omonomon */ = {isa = PBXNativeTarget; buildConfigurationList = C887E6AF3F5044DB27CB9457; buildPhases = (8AA3645F2EBBE30FE852C405, DF07F068950CB57F40A699EA, 1D8B82D030C3239E4A08118C, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (E67027FE391A8EE68A0F722A, ); name = Omonomon; productName = Omonomon; productReference = A5FAF05AA0AF1AAE8D2BFC94; productType = "com.apple.product-type.application"; };
+		F9F0C993E4EACF85D8BBFD89 /* OmonomonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OmonomonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1B11A79BF180835D7B0E3BF /* OmonomonTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = OmonomonTests; sourceTree = "<group>"; };
+		140D87762E3FDCEFDBF7EC1C = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F4F66B451B5EDADE8F5E90C8 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		41586860AE20FFD05B759F7F = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		9B54D51A321663E3BB7D52D8 /* OmonomonTests */ = {isa = PBXNativeTarget; buildConfigurationList = 0FBB4C722362797251A305C9; buildPhases = (140D87762E3FDCEFDBF7EC1C, F4F66B451B5EDADE8F5E90C8, 41586860AE20FFD05B759F7F, ); buildRules = (); dependencies = (5E9C11ABA7AEFDE6C2D00220, ); fileSystemSynchronizedGroups = (F1B11A79BF180835D7B0E3BF, ); name = OmonomonTests; productName = OmonomonTests; productReference = F9F0C993E4EACF85D8BBFD89; productType = "com.apple.product-type.bundle.unit-test"; };
+		265B88A1576143F9CD5F5D29 = {isa = PBXContainerItemProxy; containerPortal = C75818E470AE9F6D5E14F263; proxyType = 1; remoteGlobalIDString = C22D1561E5C1E9F501DEE204; remoteInfo = app; };
+		5E9C11ABA7AEFDE6C2D00220 = {isa = PBXTargetDependency; target = C22D1561E5C1E9F501DEE204; targetProxy = 265B88A1576143F9CD5F5D29; };
+		DC07DCDD701CC8E8817A4056 = {isa = PBXGroup; children = (A5FAF05AA0AF1AAE8D2BFC94, F9F0C993E4EACF85D8BBFD89, ); name = Products; sourceTree = "<group>"; };
+		2D3FDF18CE1ABC3AC7D390BA = {isa = PBXGroup; children = (E67027FE391A8EE68A0F722A, F1B11A79BF180835D7B0E3BF, DC07DCDD701CC8E8817A4056, ); sourceTree = "<group>"; };
+		C75818E470AE9F6D5E14F263 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1620; }; buildConfigurationList = 89EAE3B04E0F751A37ED7149; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, id, Base, ); mainGroup = 2D3FDF18CE1ABC3AC7D390BA; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = DC07DCDD701CC8E8817A4056; projectDirPath = ""; projectRoot = ""; targets = (C22D1561E5C1E9F501DEE204, 9B54D51A321663E3BB7D52D8, ); };
+		8D542BA17C526806FEBC32FC /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			CLANG_ENABLE_MODULES = YES;
+			COPY_PHASE_STRIP = NO;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 6.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			GENERATE_INFOPLIST_FILE = YES;
+			GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+			DEBUG_INFORMATION_FORMAT = dwarf;
+			ENABLE_TESTABILITY = YES;
+			ONLY_ACTIVE_ARCH = YES;
+			SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			GCC_OPTIMIZATION_LEVEL = 0;
+		}; name = Debug; };
+		CDA92A0080DC1AAEC76E92F0 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			CLANG_ENABLE_MODULES = YES;
+			COPY_PHASE_STRIP = NO;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 6.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			GENERATE_INFOPLIST_FILE = YES;
+			GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+			DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			SWIFT_COMPILATION_MODE = wholemodule;
+			VALIDATE_PRODUCT = YES;
+		}; name = Release; };
+		89EAE3B04E0F751A37ED7149 = {isa = XCConfigurationList; buildConfigurations = (8D542BA17C526806FEBC32FC, CDA92A0080DC1AAEC76E92F0, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		56152700F087DC5475024D6A /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.omonomon;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+			INFOPLIST_FILE = Omonomon/Info.plist;
+			INFOPLIST_KEY_CFBundleDisplayName = "Omon Omon";
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+			INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+		}; name = Debug; };
+		9A4C4939CE80F33D1D2788F2 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.omonomon;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+			INFOPLIST_FILE = Omonomon/Info.plist;
+			INFOPLIST_KEY_CFBundleDisplayName = "Omon Omon";
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+			INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+		}; name = Release; };
+		C887E6AF3F5044DB27CB9457 = {isa = XCConfigurationList; buildConfigurations = (56152700F087DC5475024D6A, 9A4C4939CE80F33D1D2788F2, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		5B0689ADD2B63485B2C88AA3 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			BUNDLE_LOADER = "$(TEST_HOST)";
+			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Omonomon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Omonomon";
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.omonomon.tests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+		}; name = Debug; };
+		D951B2E540A5E1C44D88EC9C /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			BUNDLE_LOADER = "$(TEST_HOST)";
+			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Omonomon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Omonomon";
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.omonomon.tests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+		}; name = Release; };
+		0FBB4C722362797251A305C9 = {isa = XCConfigurationList; buildConfigurations = (5B0689ADD2B63485B2C88AA3, D951B2E540A5E1C44D88EC9C, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = C75818E470AE9F6D5E14F263;
+}
