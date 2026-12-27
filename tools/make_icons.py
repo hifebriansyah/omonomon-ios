@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LUCIDE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "omon-omon/node_modules/lucide-react"
 OUT = ROOT / "Omonomon/Assets.xcassets"
-ICONS = ["chevron-down", "ellipsis-vertical", "flame", "heart", "history", "message-circle", "send-horizontal", "share", "trash-2", "user-round", "wind", "x"]
+ICONS = ["chevron-down", "ellipsis-vertical", "heart", "history", "message-circle", "send-horizontal", "share", "trash-2", "user-round", "wind", "x"]
 INFO = {"info": {"author": "xcode", "version": 1}}
 
 

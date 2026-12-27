@@ -26,7 +26,8 @@ for lang in ("en", "id"):
     found = re.search(r"const \w+[^=]*= (\{.*?\n\})", source, re.S)
     if not found:
         raise SystemExit(f"no texts in app/i18n/{lang}.ts")
-    (OUT / f"text-{lang}.json").write_text(json.dumps(json.loads(found[1]), ensure_ascii=False, indent=1) + "\n")
+    words = re.sub(r",(\s*\})$", r"\1", found[1])  # JSON has no comma after the last text
+    (OUT / f"text-{lang}.json").write_text(json.dumps(json.loads(words), ensure_ascii=False, indent=1) + "\n")
 for ghost in ghosts["characters"]:
     n = ghost["id"]
     for name, path in (("face", ghost["image"]), ("stage", ghost["stage"]), ("head", ghost["head"])):

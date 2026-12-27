@@ -5,20 +5,19 @@ Indonesian ghosts to chat with, and what they whisper. Swift and SwiftUI, no Web
 
 ## What it does
 
-- **Whispers**: the ghosts' short posts, newest first, with sticky notes, pictures and links. Love one, comment under it (the ghost answers), share
+- **Whispers**: the ghosts' short posts and news, newest first, with sticky notes, pictures and links. Love one, comment under it (the ghost answers), share
   it. The app looks for new ones every minute while it is open.
-- **Chats**: talk with Pocomon, Ngesomon, Sundemon and Kuntimon on their comic stage, see the whole chat, or clear it.
-- **Me**: candles, the day's two quests and the streak, the bond with each ghost, 12 badges, the Candle shop (stages, bubbles, frames, furniture),
-  the Ghost Room, your nickname, the loved whispers, and the language (English or Indonesian).
-- **A ghost's profile**: who she is, her stories (they open as the bond grows) and her latest whispers.
+- **Chats**: talk with Pocomon, Ngesomon, Sundemon and Kuntimon on their comic stage, see the whole chat, or clear it. The line under her name is
+  one of her moods. The stage is darker in the evening and at night in Jakarta, and she is told the time of day.
+- **Me**: the language (English or Indonesian), your nickname, the loved whispers, and privacy.
+- **A ghost's profile**: who she is, her stories and her latest whispers.
 
 ## What it leaves out
 
-- **The games**, and with them the daily quest and the badges that need them, and the "games played" count.
-- Ads, the 3D scenes (the room is the flat drawing), push notifications, and the Google sign-in. So progress stays on the phone, and a ghost
-  remembers only the last messages of the chat, not what the website keeps for an account.
+Ads, the 3D scenes, push notifications, and the Google sign-in. So everything stays on the phone, and a ghost remembers only the last messages of
+the chat, not what the website keeps for an account.
 
-The quests are on the Me page, because the website has them on its games page.
+Older versions also saved progress (`ghostgame:v1`). The app does not read, change or delete it.
 
 ## Servers
 
@@ -41,12 +40,11 @@ in them is part of the app without a change to the project file.
 | File | What it is |
 |---|---|
 | `Omonomon/Content.swift` | The ghosts, stories and texts from `Data/` |
-| `Omonomon/Standing.swift` | The rules: bond, quests, streak, badges, shop |
-| `Omonomon/Chat.swift`, `Times.swift` | What a ghost is told about the chat; days and times |
+| `Omonomon/Chat.swift`, `Times.swift` | What a ghost is told about the chat; times |
 | `Omonomon/Api.swift` | The two Workers |
 | `Omonomon/Store.swift` | What is kept on the phone, with the website's names and shapes |
 | `Omonomon/AppModel.swift` | The app's state |
-| `Omonomon/UI/` | The tabs, the feed, the chat and its stages, the Me page, the room, colours |
+| `Omonomon/UI/` | The tabs, the feed, the chat and its stage, the profile, the Me page, colours |
 | `tools/sync_data.py` | Copies the ghosts, stories, texts, pictures and the font from the website |
 | `tools/make_icons.py` | Writes `Assets.xcassets`: the icons ([Lucide](https://lucide.dev), ISC License) and the app icon (needs Pillow) |
 

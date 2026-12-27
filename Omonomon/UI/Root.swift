@@ -21,7 +21,6 @@ struct Root: View {
                 .badge(model.isUnread && model.place != .whispers ? Text(verbatim: "•") : nil).tag(Place.whispers)
             page(.me) { MePage(model: model) }.tabItem { Label { Text(verbatim: t("tabMe")) } icon: { Image("user-round") } }.tag(Place.me)
         }
-        .overlay(alignment: .top) { Toast(model: model) }
         // looks for new whispers while the app is open, whatever page is shown
         .task(id: phase) {
             while phase == .active, !Task.isCancelled {
@@ -39,37 +38,9 @@ struct Root: View {
                 case .profile(let ghost): ProfilePage(model: model, ghost: ghost)
                 case .whisper(let n): WhisperPage(model: model, n: n)
                 case .loved: LovedPage(model: model)
-                case .room: RoomPage(model: model)
                 case .privacy: PrivacyPage(model: model)
                 }
             }
-        }
-    }
-}
-
-/// Good news, for a few seconds.
-private struct Toast: View {
-    let model: AppModel
-
-    var body: some View {
-        ZStack {
-            if !model.toast.isEmpty {
-                Button { model.toast = [] } label: {
-                    VStack(alignment: .leading, spacing: 4) { ForEach(model.toast, id: \.self) { Text(verbatim: $0).multilineTextAlignment(.leading) } }
-                        .font(.subheadline).foregroundStyle(Color.words).padding(.horizontal, 16).padding(.vertical, 10)
-                        .background(Color.menu, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.candle) }
-                        .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
-                }
-                .buttonStyle(.plain).padding(.horizontal, 20).padding(.top, 6)
-                .transition(.move(edge: .top).combined(with: .opacity))
-            }
-        }
-        .animation(.easeOut(duration: 0.25), value: model.toast)
-        .task(id: model.toast) {
-            if model.toast.isEmpty { return }
-            AccessibilityNotification.Announcement(model.toast.joined(separator: ". ")).post()
-            try? await Task.sleep(for: .seconds(1.5 + 1.5 * Double(model.toast.count)))
-            if !Task.isCancelled { model.toast = [] }
         }
     }
 }

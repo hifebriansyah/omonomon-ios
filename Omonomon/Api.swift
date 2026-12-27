@@ -169,15 +169,14 @@ enum Api {
     }
 
     /// A ghost's answer to the last of `turns`.
-    static func chat(_ ghost: String, bond: Int, part: DayPart, turns: [Turn]) async throws -> String {
+    static func chat(_ ghost: String, part: DayPart, turns: [Turn]) async throws -> String {
         struct Body: Encodable {
             let character: String
-            let bond: Int
             let tod: String
             let messages: [Turn]
         }
         struct Reply: Decodable { let reply: String }
-        let answer: Reply = try await read(send("POST", "/", Body(character: ghost, bond: bond, tod: part.rawValue, messages: turns), to: "https://geminimon.securhat.com", limit: 15))
+        let answer: Reply = try await read(send("POST", "/", Body(character: ghost, tod: part.rawValue, messages: turns), to: "https://geminimon.securhat.com", limit: 15))
         let text = answer.reply.trimmingCharacters(in: .whitespacesAndNewlines)
         if text.isEmpty { throw URLError(.zeroByteResource) }
         return text

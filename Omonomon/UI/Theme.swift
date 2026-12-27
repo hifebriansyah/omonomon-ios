@@ -12,10 +12,7 @@ extension Color {
     static let row = Color(hex: 0x20232B)
     static let line = Color(hex: 0x2A2D36)
     static let edge = Color(hex: 0x3A3E4A)
-    static let menu = Color(hex: 0x2B2F39)
     static let paper = Color(hex: 0xEEF1F8)
-    static let candle = Color(hex: 0xFFB454)
-    static let good = Color(hex: 0x7BD88F)
     static let bad = Color(hex: 0xFF6B81)
     static let link = Color(hex: 0xC9B3EE)
     static let brand = Color(hex: 0xA47FD0)
@@ -74,22 +71,10 @@ struct Heading: View {
 /// The look of a button with a thin line around it.
 struct Outlined: View {
     let text: String
-    var isFaint = false
 
     var body: some View {
         Text(verbatim: text).font(.footnote).lineLimit(1).foregroundStyle(Color.words).padding(.horizontal, 14).frame(minHeight: 36)
-            .overlay { Capsule().strokeBorder(Color.muted) }.opacity(isFaint ? 0.55 : 1).contentShape(.capsule)
-    }
-}
-
-/// A progress bar with `part` of it done.
-struct Bar: View {
-    let part: Double
-    let color: Color
-    var height: CGFloat = 8
-
-    var body: some View {
-        Capsule().fill(Color.edge).overlay { GeometryReader { Rectangle().fill(color).frame(width: $0.size.width * part) } }.clipShape(.capsule).frame(height: height).accessibilityHidden(true)
+            .overlay { Capsule().strokeBorder(Color.muted) }.contentShape(.capsule)
     }
 }
 
@@ -118,32 +103,11 @@ struct Face: View {
     let size: CGFloat
     var line: CGFloat = 0
     var isHead = false
-    var frame: String?
 
     var body: some View {
         Art("\(isHead ? "head" : "face")-\(ghost.id)").frame(width: size, height: size).background(Color.paper).clipShape(.circle)
             .overlay { if line > 0 { Circle().strokeBorder(ghost.color, lineWidth: line) } }
-            .background { FrameLook(id: frame) }
             .accessibilityHidden(true)
-    }
-}
-
-/// A profile frame from the shop: rings around the picture, with a glow.
-private struct FrameLook: View {
-    private static let rings: [String: [UInt32]] = [
-        "frame-gold": [0xF5C542], "frame-ember": [0xFF7A45], "frame-moon": [0xCFE3FF], "frame-rainbow": [0xFF6B9D, 0xFFD166, 0x6BD6FF],
-        "frame-ribbon-1": [0xA47FD0], "frame-ribbon-2": [0x4EC9B0], "frame-ribbon-3": [0xF28FB5], "frame-ribbon-4": [0x8FD16B],
-    ]
-    let id: String?
-
-    var body: some View {
-        if let id, let rings = Self.rings[id] {
-            ZStack {
-                ForEach(Array(rings.enumerated().reversed()), id: \.offset) { i, hex in
-                    Circle().fill(Color(hex: hex)).padding(-3 * CGFloat(i + 1)).shadow(color: Color(hex: hex).opacity(rings.count == 1 ? 0.7 : 0), radius: 7)
-                }
-            }
-        }
     }
 }
 

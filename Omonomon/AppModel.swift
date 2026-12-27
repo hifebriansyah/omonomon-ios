@@ -7,7 +7,7 @@ enum Route: Hashable {
     case chat(Ghost)
     case profile(Ghost)
     case whisper(Int)
-    case loved, room, privacy
+    case loved, privacy
 }
 
 @MainActor
@@ -46,12 +46,10 @@ final class AppModel {
         self.store = store
         lang = store.lang
         nickname = store.nickname
-        standing = store.standing
         loved = store.loved
         seen = store.whisperSeen
         mine = Set(store.mine)
         chats = Dictionary(uniqueKeysWithValues: content.ghosts.map { ($0.id, store.chat($0.id)) })
-        standing.begin(Day())
     }
 
     // MARK: - Where the visitor is
@@ -89,33 +87,11 @@ final class AppModel {
         return true
     }
 
-    // MARK: - Progress, and good news
-
-    private(set) var standing: Standing { didSet { store.standing = standing } }
-    var quests: [Quest] { Quest.of(Day(), content.ghosts) }
-
-    /// Lines to show for a moment.
-    var toast: [String] = []
-
-    func buy(_ item: Item) -> Bool { standing.buy(item) }
-
-    func wear(_ kind: Kind, _ id: String?) { standing.wear(kind, id) }
-
-    private func tell(_ news: News, _ ghost: Ghost? = nil) {
-        var lines: [String] = []
-        if let level = news.level, let ghost { lines.append(t("bondLevelUp", ["name": ghost.name, "level": level, "title": t.title(level)])) }
-        lines += news.quests.map { t("questDone", ["label": $0.text[lang], "candles": $0.reward]) }
-        if news.allDone { lines.append(t("allQuestsDone", ["bonus": Quest.allDoneBonus])) }
-        lines += news.badges.map { t("badgeUnlocked", ["name": t.badge($0).name]) }
-        if !lines.isEmpty { toast = lines }
-    }
-
     // MARK: - Chats
 
     private var chats: [String: [ChatMessage]]
     private var pending: [String: Int] = [:]
     private var failures = 0
-    @ObservationIgnored private var greetings: [String: Int?] = [:]
     @ObservationIgnored private var moods: [String: Int] = [:]
 
     /// The time of an answer that has not been typed out on her stage yet, by ghost.
@@ -128,20 +104,16 @@ final class AppModel {
     /// Your chat with her, without the greeting.
     func chat(_ ghost: Ghost) -> [ChatMessage] { chats[ghost.id] ?? [] }
 
-    /// The greeting goes above the messages. From a certain bond on it is sometimes one of her own lines, the same one until the app is closed.
+    /// The greeting goes above the messages.
     func greeting(_ ghost: Ghost) -> ChatMessage {
-        if greetings[ghost.id] == nil {
-            greetings[ghost.id] = .some(standing.level(ghost.id) >= Levels.greeting && Bool.random() ? ghost.bondGreetings.en.indices.randomElement() : nil)
-        }
-        let own = (greetings[ghost.id] ?? nil).flatMap { ghost.bondGreetings[lang].indices.contains($0) ? ghost.bondGreetings[lang][$0] : nil }
-        return ChatMessage(who: .bot, text: own ?? ghost.greeting[lang], t: min(store.firstSeen(ghost.id), chat(ghost).first?.t ?? .max), isGreeting: true)
+        ChatMessage(who: .bot, text: ghost.greeting[lang], t: min(store.firstSeen(ghost.id), chat(ghost).first?.t ?? .max), isGreeting: true)
     }
 
-    /// The line under her name.
+    /// The line under her name: one of her moods, the same one until the app is closed.
     func status(_ ghost: Ghost) -> String {
         if failures >= 3 { return content.trouble[lang] }
-        guard standing.level(ghost.id) >= Levels.mood else { return ghost.status(lang) }
         let all = ghost.moods[lang]
+        if all.isEmpty { return ghost.status(lang) }
         let pick = moods[ghost.id] ?? Int.random(in: 0..<all.count)
         moods[ghost.id] = pick
         return all[pick % all.count]
@@ -170,14 +142,13 @@ final class AppModel {
         if said.isEmpty { return }
         let turns = Chat.turns(chat(ghost)).suffix(Chat.historyTurns) + [.user(said)]
         say(ghost, ChatMessage(who: .user, text: said, t: now()))
-        tell(standing.chatted(ghost.id, Day(), content.ghosts), ghost)
         pending[ghost.id, default: 0] += 1
         Task {
             async let pause: Void? = try? Task.sleep(for: .milliseconds(Int.random(in: 600...1300))) // nobody answers at once
             var tooFast = false
             let reply: String
             do {
-                reply = try await Api.chat(ghost.id, bond: standing.level(ghost.id), part: DayPart(at: now()), turns: Array(turns))
+                reply = try await Api.chat(ghost.id, part: DayPart(at: now()), turns: Array(turns))
                 failures = 0
             } catch {
                 tooFast = (error as? Api.Refused)?.status == 429 // she says so herself, and nothing is broken
@@ -229,7 +200,6 @@ final class AppModel {
 
     /// Looks for newer whispers; they wait behind the "new whispers" button.
     func checkNew(fresh: Bool = false) async {
-        standing.begin(Day()) // the app may stay open over midnight
         guard feed.isLoaded else { return await loadMore() }
         if !fresh, Date.now.timeIntervalSince(asked) < 20 { return }
         asked = .now
@@ -310,7 +280,6 @@ final class AppModel {
                 let count = try await Task { try await Api.love(n, value, device: device) }.value
                 sent[n] = value
                 others[n] = max(0, count - (value ? 1 : 0))
-                if value { tell(standing.loved()) }
             } catch {
                 if !Task.isCancelled { setLoved(whisper, sent[n] == true) }
             }
@@ -366,7 +335,6 @@ final class AppModel {
                 state.items = (state.items ?? []) + [posted] + (reply.map { [$0] } ?? [])
                 state.status = ""
                 if reply != nil { count(whisper, 1) }
-                tell(standing.commented())
             case .refused(let reason):
                 if state.draft.isEmpty { state.draft = said }
                 state.status = reason

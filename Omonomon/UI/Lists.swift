@@ -68,7 +68,6 @@ struct ProfilePage: View {
 
     var body: some View {
         let t = model.t
-        let level = model.standing.level(ghost.id)
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 Color.clear.aspectRatio(3, contentMode: .fit)
@@ -79,7 +78,7 @@ struct ProfilePage: View {
                     .overlay { Text(verbatim: ghost.name).font(.comic(22)).foregroundStyle(.white) }
                     .clipShape(.rect(cornerRadius: 14)).overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink, lineWidth: 3) }.accessibilityHidden(true)
                 HStack(spacing: 16) {
-                    Face(ghost: ghost, size: 76, line: 3, isHead: true, frame: model.standing.worn(.frame))
+                    Face(ghost: ghost, size: 76, line: 3, isHead: true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: ghost.name).font(.title3.bold()).foregroundStyle(Color.words).accessibilityAddTraits(.isHeader)
                         Text(verbatim: ghost.tagline(model.lang)).font(.subheadline).foregroundStyle(Color.muted)
@@ -88,25 +87,17 @@ struct ProfilePage: View {
                 }
                 .padding(.horizontal, 12).padding(.top, -36)
                 Text(verbatim: ghost.description(model.lang)).foregroundStyle(Color.words).lineSpacing(3)
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(verbatim: "\(t("bond")) \(level) · \(t.title(level))").font(.footnote).foregroundStyle(Color.muted)
-                    Bar(part: Levels.part(model.standing.bond[ghost.id] ?? 0), color: ghost.color)
-                }
                 NavigationLink(value: Route.chat(ghost)) {
                     Text(verbatim: t("chatWith", ["name": ghost.name])).bold().foregroundStyle(Color.ink).padding(.horizontal, 18).frame(minHeight: 44).background(ghost.color, in: .capsule)
                 }
                 .buttonStyle(.plain)
 
                 Heading(t("profileStories"))
-                ForEach(model.content.stories[ghost.id] ?? [], id: \.level) { story in
-                    if level >= story.level {
-                        DisclosureGroup(isExpanded: Binding { opened.contains(story.level) } set: { if $0 { opened.insert(story.level) } else { opened.remove(story.level) } }) {
-                            Text(verbatim: story.text[model.lang]).font(.subheadline).foregroundStyle(Color.soft).lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8)
-                        } label: { Text(verbatim: story.title[model.lang]).font(.comic(16)).foregroundStyle(Color.words) }
-                            .padding(12).background(Color.panel, in: .rect(cornerRadius: 10))
-                    } else {
-                        Text(verbatim: t("meStoryLocked", ["level": story.level])).font(.footnote).italic().foregroundStyle(Color.muted)
-                    }
+                ForEach(Array((model.content.stories[ghost.id] ?? []).enumerated()), id: \.offset) { i, story in
+                    DisclosureGroup(isExpanded: Binding { opened.contains(i) } set: { if $0 { opened.insert(i) } else { opened.remove(i) } }) {
+                        Text(verbatim: story.text[model.lang]).font(.subheadline).foregroundStyle(Color.soft).lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8)
+                    } label: { Text(verbatim: story.title[model.lang]).font(.comic(16)).foregroundStyle(Color.words) }
+                        .padding(12).background(Color.panel, in: .rect(cornerRadius: 10))
                 }
 
                 Heading(t("profileWhispers"))

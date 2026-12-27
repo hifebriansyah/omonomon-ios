@@ -62,21 +62,3 @@ enum DayPart: String {
         }
     }
 }
-
-/// A day of the calendar where the visitor is.
-struct Day: Hashable {
-    let date: Date
-
-    init(_ date: Date = .now) { self.date = Calendar(identifier: .gregorian).startOfDay(for: date) }
-
-    func plus(_ days: Int) -> Day { Day(Calendar(identifier: .gregorian).date(byAdding: .day, value: days, to: date)!) }
-
-    /// 2026-12-25
-    var text: String {
-        let parts = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
-        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
-    }
-
-    /// The number of the day since 1970.
-    var number: Int { Int((date.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: date))) / 86_400) }
-}

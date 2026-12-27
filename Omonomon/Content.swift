@@ -30,7 +30,6 @@ struct Ghost: Decodable, Identifiable, Hashable, Sendable {
     let status: String
     let statusId: String
     let greeting: Both<String>
-    let bondGreetings: Both<[String]>
     let fallback: Both<[String]>
     let busy: Both<[String]>
     let moods: Both<[String]>
@@ -44,9 +43,8 @@ struct Ghost: Decodable, Identifiable, Hashable, Sendable {
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 
-/// A ghost's story, open from bond `level` on.
+/// A ghost's story, on her profile.
 struct Story: Decodable, Hashable, Sendable {
-    let level: Int
     let title: Both<String>
     let text: Both<String>
 }
@@ -61,9 +59,6 @@ struct PrivacyPart: Decodable, Hashable, Sendable {
 struct Texts: Decodable, Sendable {
     let lang: Lang
     private let words: [String: String]
-    private let badges: [String: [String]]
-    private let shopItems: [String: String]
-    private let titles: [String]
 
     private struct Key: CodingKey {
         let stringValue: String
@@ -75,9 +70,6 @@ struct Texts: Decodable, Sendable {
     init(from decoder: Decoder) throws {
         let all = try decoder.container(keyedBy: Key.self)
         words = all.allKeys.reduce(into: [:]) { $0[$1.stringValue] = try? all.decode(String.self, forKey: $1) }
-        badges = try all.decode([String: [String]].self, forKey: Key(stringValue: "badges"))
-        shopItems = try all.decode([String: String].self, forKey: Key(stringValue: "shopItems"))
-        titles = try all.decode([String].self, forKey: Key(stringValue: "titles"))
         lang = words["tabWhispers"] == "Whispers" ? .en : .id
     }
 
@@ -92,13 +84,6 @@ struct Texts: Decodable, Sendable {
 
     /// A text with a number in it, which may have another form for one.
     func count(_ key: String, _ count: Int) -> String { self(count == 1 && words[key + "_one"] != nil ? key + "_one" : key + "_other", ["count": count]) }
-
-    func title(_ level: Int) -> String { titles.indices.contains(level - 1) ? titles[level - 1] : "" }
-
-    /// A badge's name and how to get it.
-    func badge(_ id: String) -> (name: String, how: String) { (badges[id]?.first ?? id, badges[id]?.last ?? "") }
-
-    func item(_ id: String) -> String? { shopItems[id] }
 
     var cancel: String { lang == .id ? "Batal" : "Cancel" }
 }

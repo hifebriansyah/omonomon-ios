@@ -17,7 +17,7 @@ struct ChatPage: View {
         VStack(spacing: 12) {
             ZStack { if isHistory { History(times: model.times, ghost: ghost, messages: messages) } else { Stage(model: model, ghost: ghost, messages: messages) } }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background { StageLook(ghost: ghost, look: model.standing.worn(.stage), isOwn: model.standing.level(ghost.id) >= Levels.stage) }
+                .background { StageLook(ghost: ghost) }
                 .clipShape(.rect(cornerRadius: 16)).padding(4).background(Color.ink, in: .rect(cornerRadius: 20))
                 .background { RoundedRectangle(cornerRadius: 20).fill(.black.opacity(0.55)).offset(x: 6, y: 6) }
                 .padding(.trailing, 6).padding(.bottom, 4)
@@ -32,9 +32,7 @@ struct ChatPage: View {
             ToolbarItem(placement: .principal) {
                 Button { model.open(.profile(ghost)) } label: {
                     HStack(spacing: 10) {
-                        let frame = model.standing.worn(.frame)
-                        let isWide = frame == "frame-rainbow" // three rings, and the bar is 44 high
-                        Face(ghost: ghost, size: isWide ? 26 : 34, line: 2, frame: frame).padding(.horizontal, isWide ? 9 : frame == nil ? 0 : 5)
+                        Face(ghost: ghost, size: 34, line: 2)
                         VStack(alignment: .leading, spacing: 0) {
                             Text(verbatim: ghost.name).font(.headline).foregroundStyle(Color.words)
                             Text(verbatim: model.status(ghost)).font(.caption).foregroundStyle(Color.muted)
@@ -61,7 +59,6 @@ struct ChatPage: View {
 // MARK: - Her stage
 
 private struct Stage: View {
-    private static let bubbles: [String: UInt32] = ["bubble-mint": 0xDCF7E8, "bubble-rose": 0xFDE0E6, "bubble-sky": 0xDCECFF, "bubble-night": 0x25274D]
     private static let steps: [CGFloat] = [18.4, 16.8, 15.2, 13.6]
 
     let model: AppModel
@@ -80,25 +77,23 @@ private struct Stage: View {
             let below: CGFloat = isLow ? 0 : 50
             let hero = max(box.size.height - 14 - bubbleMax - 26 - below, 40)
             let wide = (box.size.width - 28) * 0.94
-            let worn = model.standing.worn(.bubble)
-            let ink = worn == "bubble-night" ? Color(hex: 0xF1F1FF) : .ink
             VStack(spacing: 0) {
                 Spacer(minLength: 0)
                 Button { typed = .max } label: {
                     Group {
                         if model.isThinking(ghost) {
-                            Dots(ink: ink)
+                            Dots()
                         } else {
                             let size = Self.size(last.text, wide - 42, bubbleMax - 34)
                             ViewThatFits(in: .vertical) {
-                                words(last.text, size, ink)
-                                ScrollView { words(last.text, size, ink) }
+                                words(last.text, size)
+                                ScrollView { words(last.text, size) }
                             }
                             .frame(maxHeight: max(bubbleMax - 34, 24)).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .padding(.horizontal, 21).padding(.vertical, 17)
-                    .background { Bubble(back: worn.flatMap { Self.bubbles[$0] }.map { Color(hex: $0) } ?? .white, corner: 26, shadow: 5, tail: 0.5, half: 14, drop: 24) }
+                    .background { Bubble(back: .white, corner: 26, shadow: 5, tail: 0.5, half: 14, drop: 24) }
                 }
                 .buttonStyle(.plain)
                 .frame(maxWidth: wide)
@@ -135,8 +130,8 @@ private struct Stage: View {
         }
     }
 
-    private func words(_ text: String, _ size: CGFloat, _ ink: Color) -> some View {
-        Text(verbatim: String(text.prefix(typed))).font(.custom(Font.comicName, fixedSize: size)).foregroundStyle(ink).multilineTextAlignment(.center).lineSpacing(size * 0.15)
+    private func words(_ text: String, _ size: CGFloat) -> some View {
+        Text(verbatim: String(text.prefix(typed))).font(.custom(Font.comicName, fixedSize: size)).foregroundStyle(Color.ink).multilineTextAlignment(.center).lineSpacing(size * 0.15)
     }
 
     /// The biggest letters with which the whole text fits; the longest texts scroll.
@@ -208,15 +203,13 @@ private struct Tail: Shape {
 }
 
 private struct Dots: View {
-    let ink: Color
-
     var body: some View {
         TimelineView(.animation) { time in
             HStack(spacing: 8) {
                 ForEach(0..<3) { i in
                     let at = (time.date.timeIntervalSinceReferenceDate / 1.1 - Double(i) * 0.16).truncatingRemainder(dividingBy: 1)
                     let up = at < 0.8 ? sin(at / 0.8 * .pi) : 0
-                    Circle().fill(ink).frame(width: 11, height: 11).opacity(0.25 + 0.75 * up).offset(y: -4 * up)
+                    Circle().fill(Color.ink).frame(width: 11, height: 11).opacity(0.25 + 0.75 * up).offset(y: -4 * up)
                 }
             }
         }

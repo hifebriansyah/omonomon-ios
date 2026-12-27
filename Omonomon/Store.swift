@@ -36,11 +36,6 @@ struct Store {
         return Millis(defaults.integer(forKey: key))
     }
 
-    var standing: Standing {
-        get { read("ghostgame:v1") ?? Standing() }
-        nonmutating set { save("ghostgame:v1", newValue) }
-    }
-
     /// The loved whispers with their texts, newest love first: the feed may forget them, this list does not.
     var loved: [Whisper] {
         get { read("ghostloved:v1") ?? [] }
